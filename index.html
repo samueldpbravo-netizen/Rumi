@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Rumi, Afghan soulfood in Gent</title>
 <meta name="description" content="Afghaans restaurant aan de Kortrijksepoortstraat 220 in Gent. Rijsttafels om te delen, kababs van de grill en Mahicha van de chef. Diner van woensdag tot zondag.">
@@ -19,12 +19,12 @@
   <a class="nav-logo" href="#top" aria-label="Rumi, naar boven"><img src="img/logo.svg" alt="" width="58" height="47"></a>
   <ul class="nav-links">
     <li><a href="#kaart">De kaart</a></li>
-    <li><a href="#tafel">Tafel vragen</a></li>
-    <li data-takeaway-only><a href="#afhalen">Kerstmenu</a></li>
+    <li><a href="#tafel">Reserveren</a></li>
     <li><a href="#fotos">Foto's</a></li>
     <li><a href="#uren">Uren en adres</a></li>
   </ul>
   <a class="nav-tel" data-tel></a>
+  <a class="nav-btn" href="#tafel">Reserveer</a>
 </nav>
 
 <header class="hero" id="top">
@@ -45,7 +45,7 @@
       <p>Afghaans restaurant aan de Kortrijksepoortstraat 220 in Gent. Diner van woensdag tot zondag, vanaf 18 uur.</p>
       <p class="today" data-status></p>
       <div class="hero-cta">
-        <a class="btn" href="#tafel">Tafel vragen</a>
+        <a class="btn" href="#tafel">Reserveer een tafel</a>
         <a class="link" href="#kaart">Bekijk de kaart</a>
       </div>
     </div>
@@ -83,31 +83,24 @@
         <button type="button" data-lang="fr" aria-pressed="false">FR</button>
       </div>
     </div>
-    <div class="kaart-grid">
-      <div class="kaart-photo" aria-hidden="true"><div class="kaart-frame" data-kphoto></div></div>
-      <div class="kaart-list" data-menu></div>
-    </div>
+    <div class="kaart-list" data-menu></div>
   </div>
 </section>
 
 <section class="tafel" id="tafel" aria-labelledby="tafel-h">
+  <div class="wrap tafel-head">
+    <h2 id="tafel-h">Reserveer een tafel</h2>
+    <p>Zeg met hoeveel je komt en wanneer. Rumi bevestigt je tafel.</p>
+  </div>
+  <div class="stage" data-stage>
+    <canvas data-table role="img" aria-label="Je tafel van bovenaf gezien"></canvas>
+    <i class="glow" aria-hidden="true"></i>
+  </div>
   <div class="wrap">
-    <div class="tafel-head reveal">
-      <h2 id="tafel-h">Tafel vragen</h2>
-      <p>Kies wat jullie willen eten en met hoeveel je komt. Eet iemand vegetarisch of vegan, tik dan op dat bord. De prijs staat er meteen bij.</p>
-    </div>
-    <div class="tafel-grid">
-      <div class="tafel-stage">
-        <svg class="table-svg" data-table viewBox="0 0 600 520" role="img" aria-label="Je tafel"></svg>
-        <div class="diet-legend" data-diet-legend></div>
-      </div>
-      <form class="tafel-form" data-tform novalidate>
-        <fieldset class="step" data-f="what">
-          <legend><b>1</b> Wat eten jullie?</legend>
-          <div class="choice3" data-what></div>
-        </fieldset>
+    <form class="tafel-form" data-tform novalidate>
+      <div class="tafel-cols">
         <fieldset class="step" data-f="people">
-          <legend><b>2</b> Met hoeveel?</legend>
+          <legend>Met hoeveel?</legend>
           <div class="stepper">
             <button type="button" data-p="-1" aria-label="Eén persoon minder">−</button>
             <output data-people aria-live="polite">2</output>
@@ -116,83 +109,37 @@
           <p class="hint" data-group-hint></p>
         </fieldset>
         <fieldset class="step" data-f="when">
-          <legend><b>3</b> Wanneer?</legend>
-          <div class="row2">
-            <label>Datum<input type="date" name="date" data-date required></label>
-            <label>Uur<select name="time" data-time></select></label>
-          </div>
-          <p class="hint" data-date-hint></p>
+          <legend>Wanneer?</legend>
+          <div class="days" data-days></div>
+          <div class="slots" data-slots></div>
+          <p class="hint" data-date-hint aria-live="polite"></p>
         </fieldset>
         <fieldset class="step" data-f="who">
-          <legend><b>4</b> Op welke naam?</legend>
+          <legend>Op welke naam?</legend>
           <div class="row2">
             <label>Naam<input name="name" autocomplete="name" required></label>
             <label>Telefoon<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
           </div>
-          <label>Opmerking <small>allergie, kinderstoel, iets te vieren</small><textarea name="note" rows="2"></textarea></label>
+          <label>Opmerking <small>allergie, kinderstoel, iets te vieren</small><input name="note" autocomplete="off"></label>
         </fieldset>
-        <div class="tafel-sum" data-tsum aria-live="polite"></div>
-        <p class="form-error" data-terr role="alert"></p>
-        <div class="tafel-actions" data-tactions></div>
-        <p class="small">Een aanvraag is nog geen reservatie. Je tafel staat vast als Rumi bevestigt. Je gegevens gaan alleen naar het restaurant, zie <a href="privacy.html">privacy</a>.</p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<section class="afhalen" id="afhalen" data-takeaway aria-labelledby="afh-h" hidden>
-  <div class="wrap">
-    <div class="flyer">
-      <div class="afh-head">
-        <p class="afh-kicker" data-ta-kicker></p>
-        <h2 id="afh-h" data-ta-title></h2>
-        <p data-ta-lead></p>
-        <p class="afh-deadline" data-ta-deadline></p>
       </div>
-      <div class="afh-grid">
-        <div class="afh-dishes">
-          <p class="afh-count" aria-live="polite">Gekozen: <span data-ta-n>0</span> van <span data-ta-max>5</span></p>
-          <ul class="dish-grid" data-ta-dishes></ul>
-          <p class="small"><span class="leaf" aria-hidden="true">V</span> vegetarisch</p>
-        </div>
-        <form class="afh-form" data-ta-form novalidate>
-          <div class="row2">
-            <div>
-              <span class="lbl">Personen</span>
-              <div class="stepper sm">
-                <button type="button" data-tp="-1" aria-label="Eén persoon minder">−</button>
-                <output data-ta-people>4</output>
-                <button type="button" data-tp="1" aria-label="Eén persoon meer">+</button>
-              </div>
-            </div>
-            <div>
-              <span class="lbl">Afhalen op</span>
-              <div class="pick-days" data-ta-days></div>
-            </div>
-          </div>
-          <label class="check"><input type="checkbox" data-ta-extra><span data-ta-extra-label></span></label>
-          <div class="row2">
-            <label>Naam<input name="name" autocomplete="name"></label>
-            <label>Telefoon<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
-          </div>
-          <div class="afh-total" data-ta-total></div>
-          <p class="form-error" data-ta-err role="alert"></p>
-          <button class="btn wide" type="submit" data-ta-submit>Bestelling versturen</button>
-          <p class="small">Je bestelling staat vast als Rumi ze bevestigt.</p>
-        </form>
+      <div class="tafel-foot">
+        <p class="tafel-sum" data-tsum aria-live="polite"></p>
+        <button class="btn" type="submit">Vraag deze tafel</button>
       </div>
-      <div class="afh-closed" data-ta-closed hidden>
-        <p><b>Bestellen voor Kerst kon tot en met <span data-ta-until></span>.</b> Zin in Afghaans eten? Vraag een tafel of bel Rumi.</p>
-        <button type="button" class="btn btn-ghost btn-sm" data-ta-preview hidden>Toon de bestelmodule (demo)</button>
-      </div>
-    </div>
+      <div class="foot-note"><p class="form-error" data-terr role="alert"></p>
+      <p class="small">Je tafel staat vast als Rumi bevestigt. Je gegevens gaan alleen naar het restaurant, zie <a href="privacy.html">privacy</a>.</p></div>
+    </form>
   </div>
 </section>
 
 <section class="fotos" id="fotos" aria-labelledby="fotos-h">
   <div class="wrap">
-    <h2 id="fotos-h" class="reveal">Binnen en buiten</h2>
-    <div class="mosaic" data-gallery></div>
+    <div class="fotos-head">
+      <h2 id="fotos-h">Binnen en buiten</h2>
+      <button type="button" class="link" data-allphotos></button>
+    </div>
+    <div class="row-photos" data-gallery></div>
   </div>
 </section>
 
@@ -226,12 +173,6 @@
   </div>
 </footer>
 
-<div class="mbar" aria-label="Snel">
-  <a data-tel-short>Bel</a>
-  <a href="#kaart">Kaart</a>
-  <a href="#tafel" class="mbar-main">Tafel vragen</a>
-</div>
-
 <div class="modal" data-modal hidden>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-h">
     <button class="modal-x" type="button" data-modal-x aria-label="Sluiten">×</button>
@@ -246,13 +187,14 @@
   <button type="button" class="lb-x" data-lb-x aria-label="Sluiten">×</button>
   <button type="button" class="lb-nav prev" data-lb="-1" aria-label="Vorige">←</button>
   <figure><img alt="" data-lb-img><figcaption data-lb-cap></figcaption></figure>
+  <div class="lb-thumbs" data-lb-thumbs></div>
   <button type="button" class="lb-nav next" data-lb="1" aria-label="Volgende">→</button>
 </div>
 
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
 <script src="js/kaart.js"></script>
+<script src="js/tafelbeeld.js"></script>
 <script src="js/tafel.js"></script>
-<script src="js/afhalen.js"></script>
 </body>
 </html>

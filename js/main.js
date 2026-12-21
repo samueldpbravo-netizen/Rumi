@@ -36,7 +36,7 @@
 
   /* ---------- links en vaste tekst ---------- */
   function fill() {
-    $$("[data-tel],[data-tel-short]").forEach(function (a) { a.href = R.phoneHref; if (a.hasAttribute("data-tel")) a.textContent = R.phone; });
+    $$("[data-tel]").forEach(function (a) { a.href = R.phoneHref; a.textContent = R.phone; });
     $$("[data-mail]").forEach(function (a) { a.href = "mailto:" + R.email; a.textContent = R.email; });
     $$("[data-maps]").forEach(function (a) { a.href = R.maps; });
     $$("[data-apple]").forEach(function (a) { a.href = R.appleMaps; });
@@ -103,13 +103,16 @@
     Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
 
-  /* ---------- foto's ---------- */
+  /* ---------- foto's: vier op de pagina, de rest in het venster ---------- */
   function gallery() {
     var g = $("[data-gallery]"); if (!g) return;
-    var cls = ["m1", "m2", "m2", "m5", "m6", "m7"];
-    g.innerHTML = R.gallery.map(function (p, i) {
-      return '<button type="button" class="' + (cls[i] || "m6") + ' reveal" data-i="' + i + '" aria-label="Foto vergroten: ' + U.esc(p[1]) + '"><img src="' + p[0] + '" alt="' + U.esc(p[1]) + '" loading="lazy"></button>';
+    var n = R.gallery.length;
+    g.innerHTML = R.gallery.slice(0, 4).map(function (p, i) {
+      return '<button type="button" data-i="' + i + '" aria-label="Foto vergroten: ' + U.esc(p[1]) + '"><img src="' + p[0] + '" alt="' + U.esc(p[1]) + '" loading="lazy"></button>';
     }).join("");
+    var all = $("[data-allphotos]");
+    all.textContent = "Alle " + n + " foto's";
+    all.addEventListener("click", function () { lightbox(0, all); });
     g.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-i]");
       if (b) lightbox(+b.dataset.i, b);
@@ -118,16 +121,26 @@
 
   var lbIndex = 0, lbOpener = null;
   function lightbox(i, opener) {
-    var lb = $("[data-lightbox]");
+    var lb = $("[data-lightbox]"), th = $("[data-lb-thumbs]");
     lbIndex = i; lbOpener = opener || null;
-    show();
+    if (!th.children.length) {
+      th.innerHTML = R.gallery.map(function (p, k) { return '<button type="button" data-t="' + k + '" aria-label="' + U.esc(p[1]) + '"><img src="' + p[0] + '" alt=""></button>'; }).join("");
+    }
     lb.hidden = false;
     document.body.style.overflow = "hidden";
+    show();
     $("[data-lb-x]").focus();
   }
   function show() {
-    var p = R.gallery[(lbIndex + R.gallery.length) % R.gallery.length];
-    $("[data-lb-img]").src = p[0]; $("[data-lb-img]").alt = p[1]; $("[data-lb-cap]").textContent = p[1];
+    var n = R.gallery.length;
+    lbIndex = (lbIndex + n) % n;
+    var p = R.gallery[lbIndex], im = $("[data-lb-img]");
+    im.style.animation = "none"; void im.offsetWidth; im.style.animation = "";
+    im.src = p[0]; im.alt = p[1]; $("[data-lb-cap]").textContent = p[1] + ", " + (lbIndex + 1) + " van " + n;
+    $$("[data-t]").forEach(function (b, k) {
+      b.classList.toggle("on", k === lbIndex);
+      if (k === lbIndex) { var t = b.parentNode; t.scrollTo({ left: b.offsetLeft - t.clientWidth / 2 + b.offsetWidth / 2, behavior: reduce ? "auto" : "smooth" }); }
+    });
   }
   function closeLb() {
     var lb = $("[data-lightbox]"); if (lb.hidden) return;
@@ -135,10 +148,19 @@
     if (lbOpener) lbOpener.focus();
   }
   function lbInit() {
-    var lb = $("[data-lightbox]");
+    var lb = $("[data-lightbox]"), x0 = null;
     $("[data-lb-x]").addEventListener("click", closeLb);
     $$("[data-lb]").forEach(function (b) { b.addEventListener("click", function () { lbIndex += +b.dataset.lb; show(); }); });
+    $("[data-lb-thumbs]").addEventListener("click", function (e) { var b = e.target.closest("[data-t]"); if (b) { lbIndex = +b.dataset.t; show(); } });
     lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+    /* vegen op gsm */
+    var fig = $("figure", lb);
+    fig.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    fig.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var d = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(d) > 40) { lbIndex += d < 0 ? 1 : -1; show(); }
+    }, { passive: true });
     document.addEventListener("keydown", function (e) {
       if (lb.hidden) return;
       if (e.key === "Escape") closeLb();
@@ -209,6 +231,9 @@
       try { sessionStorage.setItem("rumi-demo-x", "1"); } catch (e) {}
     });
   }
+
+  /* niet inzoomen met twee vingers (iOS negeert de viewport-regel) */
+  ["gesturestart", "gesturechange"].forEach(function (n) { document.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false }); });
 
   fill(); status(); setInterval(status, 60000);
   nav(); gallery(); lbInit(); modalInit(); demoBar();

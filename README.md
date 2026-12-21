@@ -8,21 +8,21 @@ Demo door Samuel. Staat op `noindex` en toont een demobalk tot Rumi akkoord geef
 - **Logo opnieuw opgebouwd in vector**: het kaartje bestond enkel als foto. Nu scherp op elk scherm en drukklaar:
   - `img/logo-volledig.svg` (donker op licht), `img/logo-volledig-licht.svg` (licht op donker), `img/logo-kaart.svg` (het hele kaartje op groen);
   - `img/logo.svg` (enkel het gouden handschrift), `img/afghan-soulfood.svg`, `img/favicon.svg`.
-- **De kaart in drie talen**: NL, EN en FR met één tik. De foto naast de kaart wisselt mee per rubriek.
-- **Tafelplanner**: kies Watani, Rumi of à la carte, het aantal personen en tik op een bord voor vegetarisch of vegan. De tafel groeit mee (rond tot 8, lange tafel vanaf 9). Je ziet meteen de richtprijs.
-  - Tot 4 personen: knop naar de online reservatie, plus een aanvraag als alternatief.
-  - Vanaf 5 personen: de regel van Rumi zelf (telefoon of mail). Het formulier stuurt die mail met alles erin: datum, uur, aantal, rijsttafel, hoeveel vlees, vegetarisch en vegan, telefoon.
-  - Maandag en dinsdag kunnen niet gekozen worden. Lunch verschijnt als optie vanaf 5 personen.
-- **Kerstmenu om af te halen**: 5 van de 10 gerechtjes kiezen, personen, afhaaldag, rijstpap erbij, totaal. Na de deadline sluit de module vanzelf. In de demo kan je ze toch openen met de knop "Toon de bestelmodule (demo)".
+- **De kaart in drie talen**: NL, EN en FR met één tik. De hele kaart staat op één blad, met veel op één scherm, ook op gsm.
+- **Eigen reservatie** (vervangt het simpele Wix-formulier van nu): met hoeveel, welke dag, welk uur, welke naam. Meer vragen we niet. De eerstvolgende open avonden staan klaar als knoppen, een andere dag kan ook.
+  - Maandag en dinsdag en gesloten dagen worden tegengehouden, met de eerstvolgende open avond erbij.
+  - De tafel op het scherm groeit mee met het aantal personen. In de schalen liggen uitsneden van Rumi's eigen foto's.
+  - Rumi krijgt een mail met twee links: **bevestigen** of **geen plaats meer**. Eén tik opent WhatsApp met het bericht al geschreven. Zo is een aanvraag op een paar seconden afgehandeld.
+  - Vanaf 5 personen: een groep (hun eigen regel). Dan verschijnt ook lunch als keuze.
 - **Uren**: een gewone tabel, vandaag gemarkeerd. In de hero staat of Rumi nu open is of wanneer het weer opengaat.
-- **Foto's**: binnen, de tuin en gerechten, met een vergrootvenster.
+- **Foto's**: vier op de pagina, alle twaalf achter één klik, met kleine foto's om te bladeren en vegen op gsm.
 - Catering en feesten: knop die een mail met de juiste vragen klaarzet.
 
 ## Waarom Rumi dit wil
 
-1. Groepen vanaf 5 moeten nu mailen of bellen, zonder structuur. Met de planner komt elke groepsaanvraag compleet binnen. Minder heen en weer.
-2. De kaart staat nu enkel in het Nederlands. Gent heeft veel toeristen en studenten.
-3. Het kerstmenu stond in een pop-up. Bestellingen kwamen per telefoon of mail, zonder vaste vorm. De module zet elke bestelling in dezelfde vorm, met het totaal erbij. Bij het volgende seizoensmenu past Samuel enkel `js/data.js` aan.
+1. Hun reservatie is nu een kaal Wix-formulier, op een aparte pagina. Hier vraag je je tafel aan op dezelfde pagina als de kaart, en Rumi bevestigt met één tik.
+2. Groepen vanaf 5 moeten nu mailen of bellen. Hier komt elke groepsaanvraag volledig binnen.
+3. De kaart staat nu enkel in het Nederlands. Gent heeft veel toeristen en studenten.
 4. Geen Wix meer nodig. Vraag wat ze nu per maand betalen.
 
 ## Nog te bevestigen met Rumi
@@ -32,14 +32,14 @@ Demo door Samuel. Staat op `noindex` en toont een demobalk tot Rumi akkoord geef
 | Ondernemingsnummer en officiële naam | Niet gevonden. Invullen in `juridische-info.html` |
 | Uren: wo tot zo 18u tot 22u, ma en di dicht | rumirestaurant.be |
 | Feestdagen of sluitingsweken | Niet bekend. In te vullen in `special` in `js/data.js` |
-| Online reservatie blijft via de huidige pagina? | `booking` in `js/data.js`. Bij verhuis weg van Wix: op `null` zetten, dan loopt alles via het formulier |
+| Huidig reservatiesysteem: naam, kost per maand, contract, opzegtermijn | Samuel hoorde "Smart Target", op hun site staat een Wix-formulier. Vragen bij het bezoek |
+| Hoeveel tafels en hoeveel personen per avond? | Nodig als ze later automatisch willen bevestigen |
 | Logo: is de vectorversie goed genoeg om ook te drukken? | Nagetekend van het kaartje, laten goedkeuren |
 | Vertaling EN en FR van de kaart | Door Samuel en Claude gemaakt, laten nalezen |
 | Fotobijschriften (gerechten op de foto's) | Enkel beschreven wat zichtbaar is |
 | Bewaartermijn aanvragen (1 maand) in `privacy.html` | Voorstel, Rumi beslist |
-| Kerstmenu volgend jaar: zelfde gerechten en prijs? | Nu de versie van december 2026 |
 
-Alle prijzen, gerechten en de kerstlijst komen letterlijk van rumirestaurant.be (december 2026).
+Alle prijzen en gerechten komen letterlijk van rumirestaurant.be (december 2026).
 
 ## Lanceren
 
@@ -47,10 +47,10 @@ Alle prijzen, gerechten en de kerstlijst komen letterlijk van rumirestaurant.be 
 2. In `index.html` en de drie juridische pagina's: de regel met `noindex` weg en de demobalk weg.
 3. Ondernemingsnummer invullen.
 4. Hosten op Cloudflare Pages of Netlify (gratis), daarna het domein rumirestaurant.be omzetten.
-5. Testen: een tafelaanvraag en een bestelling sturen en kijken of de mail aankomt.
+5. Testen: een tafelaanvraag sturen, kijken of de mail aankomt en op beide WhatsApp-links tikken.
 
 ## Prijs
 
-€1.100 eenmalig + €35 per maand (hosting, domein, aanpassingen aan kaart, uren en seizoensmenu's).
+€1.100 eenmalig + €35 per maand (hosting, domein, aanpassingen aan kaart, uren en foto's).
 
 Lettertypes: Bodoni Moda en Karla (SIL Open Font License, zie `fonts/`). Bodoni Moda komt het dichtst bij de letter op het kaartje.

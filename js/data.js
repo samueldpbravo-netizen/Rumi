@@ -14,10 +14,7 @@ window.RUMI = {
   appleMaps: "https://maps.apple.com/?q=Rumi&address=Kortrijksepoortstraat%20220%2C%209000%20Gent",
   osm: "https://www.openstreetmap.org/search?query=Kortrijksepoortstraat%20220%2C%209000%20Gent",
 
-  /* Online reserveren voor tafels tot 4 personen. Zet op null als er geen online systeem meer is:
-     dan loopt alles via het aanvraagformulier. */
-  booking: "https://www.rumirestaurant.be/reservations",
-  groupFrom: 5, /* vanaf zoveel personen: per telefoon of mail */
+  groupFrom: 5, /* vanaf zoveel personen: Rumi stemt af per telefoon of mail (hun eigen regel) */
 
   /* Formulieren. demo: true toont wat er zou binnenkomen, zonder iets te versturen.
      Live: zet demo op false en vul een Web3Forms-sleutel in (gratis), anders opent het mailprogramma. */
@@ -98,36 +95,21 @@ window.RUMI = {
     }
   ],
 
-  /* Seizoensmenu om af te halen. Zet op null om de sectie te verbergen. */
-  takeaway: {
-    kicker: "Kerstmenu om af te halen",
-    title: "Kerst met Rumi, maar dan thuis",
-    lead: "Kies 5 gerechtjes. Je krijgt er saffraanrijst, traditionele gekarameliseerde rijst en salade bij. De porties passen bij het aantal personen.",
-    price: 40,
-    pick: 5,
-    dishes: [
-      ["Dumplings met gehakt", false],
-      ["Gegrilde aubergines", true],
-      ["Sambosa", true],
-      ["Pittige gehaktballetjes", false],
-      ["Kipstoofpotje", false],
-      ["Lamsstoofpotje", false],
-      ["Okra in tomatensaus", true],
-      ["Zoete pompoen", true],
-      ["Gemarineerde kipfilet", false],
-      ["Lamskoteletjes", false]
-    ],
-    extra: { name: "Traditionele rijstpap met saffraan", price: 5 },
-    orderUntil: "2026-12-19", /* laatste besteldag ("bestellen vóór 20 december") */
-    pickup: ["2026-12-24", "2026-12-25"]
-  },
-
+  /* De eerste vier staan op de pagina, de rest zie je via "Alle foto's". */
   gallery: [
+    ["img/binnen-2.jpg", "De zaal"],
+    ["img/tuin-2.jpg", "De tuin, met bloemen"],
+    ["img/binnen-1.jpg", "Binnen"],
     ["img/terras-nacht.jpg", "Buiten, 's avonds"],
     ["img/tuin-1.jpg", "De tuin"],
-    ["img/gerechten-2.jpg", "Uit de keuken"],
-    ["img/binnen-1.jpg", "Binnen"],
+    ["img/gevel.jpg", "De gevel"],
     ["img/gerechten-1.jpg", "Uit de keuken"],
-    ["img/tuin-2.jpg", "De tuin, met bloemen"]
-  ]
+    ["img/gerechten-2.jpg", "Uit de keuken"],
+    ["img/grill.jpg", "Van de grill"],
+    ["img/rijst.jpg", "Rijst met wortel, rozijnen en pistache"],
+    ["img/aubergine.jpg", "Uit de keuken"],
+    ["img/sheer-yakh.jpg", "Sheer Yakh"]
+  ],
+  /* foto's in de schalen op de getekende tafel, uitgesneden uit hun eigen foto's */
+  bowls: ["img/schaal-1.jpg", "img/schaal-2.jpg", "img/schaal-3.jpg", "img/schaal-4.jpg", "img/schaal-5.jpg"]
 };

@@ -6,3 +6,4 @@
     try { sessionStorage.setItem("rumi-demo-x", "1"); } catch (e) {}
   });
 })();
+["gesturestart", "gesturechange"].forEach(function (n) { document.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false }); });
