@@ -2,11 +2,10 @@
 (function () {
   "use strict";
   var R = window.RUMI, U = window.RUMI_U, $ = U.$, $$ = U.$$;
-  var MAX = 30, STRIP = 9;
+  var MAX = 30;
   var form = $("[data-tform]");
   var S = { people: 2, day: "", time: "" };
   var now = new Date(), maxD = new Date(now.getFullYear(), now.getMonth() + 4, now.getDate());
-  var DD = ["zo", "ma", "di", "wo", "do", "vr", "za"];
 
   /* ---------- hoeveel ---------- */
   $$("[data-p]").forEach(function (b) {
@@ -16,48 +15,73 @@
     });
   });
 
-  /* ---------- dagen: de eerstvolgende open avonden, of zelf een datum ---------- */
+  /* ---------- dagen: een kalender per maand ---------- */
   function slotsFor(iso) {
     if (!iso) return R.slots.slice();
     var h = U.hoursOn(U.parse(iso)); if (!h) return [];
     var today = iso === U.iso(new Date()), t = new Date(), m = t.getHours() * 60 + t.getMinutes();
     return R.slots.filter(function (s) { return U.mins(s) >= U.mins(h[0]) && U.mins(s) < U.mins(h[1]) && (!today || U.mins(s) > m + 30); });
   }
-  var strip = [], d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  for (var i = 0; i < 60 && strip.length < STRIP; i++) {
-    var iso = U.iso(d);
-    if (U.hoursOn(d) && slotsFor(iso).length) strip.push(iso);
-    d.setDate(d.getDate() + 1);
+  /* Altijd zes weken, zodat de hoogte gelijk blijft. Gesloten en voorbije dagen kan je niet aantikken. */
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), minISO = U.iso(today), maxISO = U.iso(maxD);
+  var grid = $("[data-cal-days]"), title = $("[data-cal-title]"), view, focusDay = "";
+  function isOpen(iso) { return iso >= minISO && iso <= maxISO && slotsFor(iso).length > 0; }
+  function monthOf(d) { return new Date(d.getFullYear(), d.getMonth(), 1); }
+  function firstOpen() {
+    var d = new Date(today);
+    for (var i = 0; i < 130; i++) { if (isOpen(U.iso(d))) return new Date(d); d.setDate(d.getDate() + 1); }
+    return today;
   }
-  $("[data-days]").innerHTML = strip.map(function (k) {
-    var x = U.parse(k);
-    return '<label><input type="radio" name="day" value="' + k + '" aria-label="' + U.nice(x) + '"><span><small>' + DD[x.getDay()] + "</small><b>" + x.getDate() + "</b><small>" + U.MONTHS[x.getMonth()].slice(0, 3) + "</small></span></label>";
-  }).join("") + '<label class="other"><span data-other>Andere<br>dag</span><input type="date" data-date min="' + U.iso(now) + '" max="' + U.iso(maxD) + '" aria-label="Andere dag kiezen"></label>';
-  var date = $("[data-date]"), other = $("[data-other]"), hint = $("[data-date-hint]");
-  $$("[name=day]").forEach(function (r) { r.addEventListener("change", function () { date.value = ""; setDay(r.value); }); });
-  date.addEventListener("click", function () { if (date.showPicker) try { date.showPicker(); } catch (e) {} });
-  date.addEventListener("change", function () {
-    var v = date.value;
-    if (!v) { if (!$("[name=day]:checked")) setDay(""); return; }
-    $$("[name=day]").forEach(function (r) { r.checked = r.value === v; });
-    setDay(v);
-  });
-  function setDay(v) {
-    var warn = "";
-    if (v) {
-      var x = U.parse(v);
-      if (isNaN(x) || v < date.min || v > date.max) { warn = "Kies een dag tussen vandaag en " + U.nice(maxD) + "."; v = ""; }
-      else if (!U.hoursOn(x)) {
-        var n = U.nextOpen(x);
-        warn = "Op " + U.DAYS[x.getDay()] + " is Rumi gesloten." + (n ? " De volgende open avond is " + U.nice(n) + "." : ""); v = "";
-      }
+  function away(d) { return (d.getFullYear() - view.getFullYear()) * 12 + d.getMonth() - view.getMonth(); }
+  function dayBtn(iso) { return grid.querySelector('[data-day="' + iso + '"]'); }
+
+  function calendar(dir) {
+    var m = view.getMonth(), d = new Date(view), can = [], html = "";
+    d.setDate(1 - (view.getDay() + 6) % 7);
+    for (var i = 0; i < 42; i++) {
+      var iso = U.iso(d), ok = isOpen(iso);
+      if (ok) can.push(iso);
+      html += '<button type="button" data-day="' + iso + '" class="' + (d.getMonth() !== m ? "out" : "") + (iso === minISO ? " now" : "") + '"' +
+        (ok ? "" : " disabled") + ' aria-pressed="' + (iso === S.day) + '" aria-label="' + U.nice(d) + (ok ? "" : ", niet mogelijk") + '" tabindex="-1">' + d.getDate() + "</button>";
+      d.setDate(d.getDate() + 1);
     }
+    grid.innerHTML = html;
+    title.textContent = U.cap(U.MONTHS[m]) + " " + view.getFullYear();
+    var inMonth = can.filter(function (k) { return U.parse(k).getMonth() === m; });
+    var start = can.indexOf(focusDay) > -1 ? focusDay : can.indexOf(S.day) > -1 ? S.day : inMonth[0] || can[0];
+    if (start) dayBtn(start).tabIndex = 0;
+    $('[data-cal-go="-1"]').disabled = view <= monthOf(today);
+    $('[data-cal-go="1"]').disabled = view >= monthOf(maxD);
+    if (dir) { grid.classList.remove("next", "prev"); void grid.offsetWidth; grid.classList.add(dir > 0 ? "next" : "prev"); }
+  }
+  function go(n) { view = new Date(view.getFullYear(), view.getMonth() + n, 1); calendar(n); }
+  $$("[data-cal-go]").forEach(function (b) { b.addEventListener("click", function () { go(+b.dataset.calGo); }); });
+  grid.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-day]");
+    if (!b || b.disabled) return;
+    focusDay = b.dataset.day; setDay(focusDay);
+    var n = away(U.parse(focusDay));
+    if (n) { go(n); dayBtn(focusDay).focus({ preventScroll: true }); }
+  });
+  /* pijltjestoetsen springen naar de volgende dag die open is */
+  grid.addEventListener("keydown", function (e) {
+    var by = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 }[e.key], b = e.target.closest("[data-day]");
+    if (!by || !b) return;
+    e.preventDefault();
+    var d = U.parse(b.dataset.day), k;
+    do { d.setDate(d.getDate() + by); k = U.iso(d); } while (k >= minISO && k <= maxISO && !isOpen(k));
+    if (!isOpen(k)) return;
+    focusDay = k;
+    var n = away(d);
+    if (n) go(n); else $$("[data-day]", grid).forEach(function (x) { x.tabIndex = x.dataset.day === k ? 0 : -1; });
+    dayBtn(k).focus();
+  });
+  var shut = [1, 2, 3, 4, 5, 6, 0].filter(function (i) { return !R.hours[i]; }).map(function (i) { return U.DAYS[i]; });
+  $("[data-cal-hint]").textContent = shut.length ? U.cap(shut.length > 1 ? shut.slice(0, -1).join(", ") + " en " + shut[shut.length - 1] : shut[0]) + " gesloten." : "";
+
+  function setDay(v) {
     S.day = v;
-    var own = v && strip.indexOf(v) < 0;
-    other.parentNode.classList.toggle("on", !!own);
-    if (own) { var o = U.parse(v); other.innerHTML = "<small>" + DD[o.getDay()] + "</small><b>" + o.getDate() + "</b><small>" + U.MONTHS[o.getMonth()].slice(0, 3) + "</small>"; }
-    else other.innerHTML = "Andere<br>dag";
-    hint.textContent = warn; hint.classList.toggle("warn", !!warn);
+    $$("[data-day]", grid).forEach(function (b) { var on = b.dataset.day === v; b.setAttribute("aria-pressed", on); b.tabIndex = on ? 0 : -1; });
     clear("when"); times(); summary();
   }
 
@@ -126,5 +150,6 @@
     U.send("Tafel voor " + S.people + ", " + w + " (" + name + ")", lines.join("\n"));
   });
 
+  view = monthOf(firstOpen()); calendar();
   update();
 })();

@@ -1,12 +1,15 @@
-/* De tafel van bovenaf. Groeit mee met het aantal personen. In de schalen liggen uitsneden van Rumi's eigen foto's. */
+/* De tafel van bovenaf. Groeit mee met het aantal personen. De gerechten in het midden komen uit gerechten.js. */
 (function () {
   "use strict";
-  var R = window.RUMI, cv = document.querySelector("[data-table]");
+  var cv = document.querySelector("[data-table]");
   if (!cv || !cv.getContext) return;
   var stage = cv.parentNode, ctx = cv.getContext("2d");
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var GAP = 104, DEPTH = 236, H = 372, PAD = 62;
   var n = 2, W = 0, dpr = 1, scale = 1, raf = 0, seats = [], bowls = [], len = 0, tLen = 0, food = [], spr = {};
+
+  /* wat waar staat, vanuit het midden: rijst in het midden, dan salade, kababs, yoghurt, brood en aubergine */
+  var KIND = [0, 2, 5, 4, 3, 1];
 
   function off(w, h, f) {
     var c = document.createElement("canvas"); c.width = Math.ceil(w * 2); c.height = Math.ceil(h * 2);
@@ -107,19 +110,6 @@
       x.strokeStyle = "rgba(255,255,255,.95)"; x.lineWidth = 1.6; x.beginPath(); x.arc(82, 13, 6, 3.5, 4.6); x.stroke();
     });
   }
-  function bowl(img, k) {
-    var r = k % 2 ? 31 : 34;
-    return off(84, 84, function (x) {
-      x.save(); x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = 10; x.shadowOffsetY = 5;
-      var g = x.createLinearGradient(12, 8, 70, 76); g.addColorStop(0, "#5b5652"); g.addColorStop(.5, "#2b2826"); g.addColorStop(1, "#171514");
-      x.fillStyle = g; x.beginPath(); x.arc(42, 40, r, 0, 7); x.fill(); x.restore();
-      x.save(); x.beginPath(); x.arc(42, 40, r - 4.5, 0, 7); x.clip();
-      x.translate(42, 40); x.rotate(k * 1.3); x.drawImage(img, -r, -r, r * 2, r * 2); x.restore();
-      g = x.createRadialGradient(42, 40, r * .45, 42, 40, r - 4); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.62)");
-      x.fillStyle = g; x.beginPath(); x.arc(42, 40, r - 4.3, 0, 7); x.fill();
-      x.strokeStyle = "rgba(255,255,255,.3)"; x.lineWidth = 1.3; x.beginPath(); x.arc(42, 40, r - 1.2, 3.4, 5.1); x.stroke();
-    });
-  }
   /* het oranje kaarsje van op hun terras */
   function candle() {
     return off(40, 40, function (x) {
@@ -149,14 +139,14 @@
       if (first) s.x = s.tx;
     });
     /* midden: schaal, kaars, schaal, ... met een schaal op de uiteinden */
-    var room = tLen - (head ? 196 : 88), cnt = Math.max(3, Math.floor(room / 44) + 1); cnt -= (cnt - 1) % 2;
+    var room = tLen - (head ? 196 : 88), cnt = Math.max(3, Math.floor(room / 44) + 1); cnt = cnt < 5 ? 3 : cnt - (cnt - 1) % 4;
     var step = Math.min(60, room / (cnt - 1));
     bowls.forEach(function (b) { b.on = false; });
     for (i = 0; i < cnt; i++) {
       var bowlHere = i % 2 === 0, q = i - (cnt - 1) / 2, key = (bowlHere ? "b" : "c") + q, b = bowls.filter(function (z) { return z.k === key; })[0];
       if (!b) { b = { k: key, x: q * step + sh, a: first ? 1 : 0, q: q }; bowls.push(b); }
       b.tx = q * step + (head ? -52 : 0); b.y = bowlHere ? 0 : (i % 4 === 1 ? -15 : 15); b.on = true; if (first) b.x = b.tx;
-      b.kind = bowlHere ? [1, 0, 3, 2, 4][(i / 2) % 5] : "c";
+      b.kind = bowlHere ? KIND[((Math.floor(q / 2) % 6) + 6) % 6] : "c";
     }
     if (first) len = tLen;
   }
@@ -168,6 +158,7 @@
   }
   function draw() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingQuality = "high";
     ctx.clearRect(0, 0, W, cv.clientHeight);
     ctx.translate(W / 2, cv.clientHeight / 2);
     ctx.scale(scale, scale);
@@ -196,7 +187,7 @@
     bowls.slice().sort(function (a, b) { return (a.kind === "c") - (b.kind === "c"); }).forEach(function (b) {
       ctx.save(); ctx.globalAlpha = Math.min(1, b.a); ctx.translate(b.x, b.y); var k = .7 + .3 * b.a; ctx.scale(k, k);
       if (b.kind === "c") ctx.drawImage(spr.candle, -20, -20, 40, 40);
-      else if (food[b.kind]) ctx.drawImage(food[b.kind], -42, -40, 84, 84);
+      else if (food[b.kind]) ctx.drawImage(food[b.kind], -41, -40, 82, 82);
       ctx.restore();
     });
   }
@@ -228,8 +219,9 @@
     layout(false); if (!raf) raf = requestAnimationFrame(step);
   });
   function start() {
+    /* eerst verkleinen, dan blijft elke rijstkorrel scherp op een klein scherm */
+    food = window.RUMI_FOOD.make().map(function (c) { return off(82, 82, function (x) { x.imageSmoothingQuality = "high"; x.drawImage(c, 0, 0, 82, 82); }); });
     sprites(); layout(true); size();
-    R.bowls.forEach(function (src, i) { var im = new Image(); im.onload = function () { food[i] = bowl(im, i); if (!raf) draw(); }; im.src = src; });
     window.addEventListener("resize", size);
   }
   if (window.IntersectionObserver) {

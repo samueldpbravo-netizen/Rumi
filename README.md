@@ -9,9 +9,9 @@ Demo door Samuel. Staat op `noindex` en toont een demobalk tot Rumi akkoord geef
   - `img/logo-volledig.svg` (donker op licht), `img/logo-volledig-licht.svg` (licht op donker), `img/logo-kaart.svg` (het hele kaartje op groen);
   - `img/logo.svg` (enkel het gouden handschrift), `img/afghan-soulfood.svg`, `img/favicon.svg`.
 - **De kaart in drie talen**: NL, EN en FR met één tik. De hele kaart staat op één blad, met veel op één scherm, ook op gsm.
-- **Eigen reservatie** (vervangt het simpele Wix-formulier van nu): met hoeveel, welke dag, welk uur, welke naam. Meer vragen we niet. De eerstvolgende open avonden staan klaar als knoppen, een andere dag kan ook.
-  - Maandag en dinsdag en gesloten dagen worden tegengehouden, met de eerstvolgende open avond erbij.
-  - De tafel op het scherm groeit mee met het aantal personen. In de schalen liggen uitsneden van Rumi's eigen foto's.
+- **Eigen reservatie** (vervangt het simpele Wix-formulier van nu): met hoeveel, welke dag, welk uur, welke naam. Meer vragen we niet. De dag kies je in een kalender, tot vier maanden vooruit.
+  - Maandag, dinsdag en gesloten dagen kan je niet aantikken.
+  - De tafel op het scherm groeit mee met het aantal personen. De gerechten in het midden zijn getekend (`js/gerechten.js`): rijst met wortel en rozijnen, aubergine met yoghurt, salade, kababs, brood en yoghurt. Vraag of dit past bij wat ze opdienen.
   - Rumi krijgt een mail met twee links: **bevestigen** of **geen plaats meer**. Eén tik opent WhatsApp met het bericht al geschreven. Zo is een aanvraag op een paar seconden afgehandeld.
   - Vanaf 5 personen: een groep (hun eigen regel). Dan verschijnt ook lunch als keuze.
 - **Uren**: een gewone tabel, vandaag gemarkeerd. In de hero staat of Rumi nu open is of wanneer het weer opengaat.

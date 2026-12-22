@@ -109,7 +109,5 @@ window.RUMI = {
     ["img/rijst.jpg", "Rijst met wortel, rozijnen en pistache"],
     ["img/aubergine.jpg", "Uit de keuken"],
     ["img/sheer-yakh.jpg", "Sheer Yakh"]
-  ],
-  /* foto's in de schalen op de getekende tafel, uitgesneden uit hun eigen foto's */
-  bowls: ["img/schaal-1.jpg", "img/schaal-2.jpg", "img/schaal-3.jpg", "img/schaal-4.jpg", "img/schaal-5.jpg"]
+  ]
 };

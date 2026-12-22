@@ -110,9 +110,19 @@
         </fieldset>
         <fieldset class="step" data-f="when">
           <legend>Wanneer?</legend>
-          <div class="days" data-days></div>
-          <div class="slots" data-slots></div>
-          <p class="hint" data-date-hint aria-live="polite"></p>
+          <div class="when">
+            <div class="cal">
+              <div class="cal-head">
+                <button type="button" data-cal-go="-1" aria-label="Vorige maand">←</button>
+                <p data-cal-title aria-live="polite"></p>
+                <button type="button" data-cal-go="1" aria-label="Volgende maand">→</button>
+              </div>
+              <div class="cal-week" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
+              <div class="cal-days" data-cal-days role="group" aria-label="Dag kiezen"></div>
+              <p class="hint" data-cal-hint></p>
+            </div>
+            <div class="slots" data-slots></div>
+          </div>
         </fieldset>
         <fieldset class="step" data-f="who">
           <legend>Op welke naam?</legend>
@@ -156,7 +166,7 @@
       <div class="addr">
         <p class="addr-big" data-addr></p>
         <p class="links-row"><a data-maps target="_blank" rel="noopener">Google Maps</a><a data-apple target="_blank" rel="noopener">Apple Kaarten</a><a data-osm target="_blank" rel="noopener">OpenStreetMap</a></p>
-        <p><a data-tel></a><br><a data-mail></a></p>
+        <p class="addr-tel"><a data-tel></a><br><a data-mail></a></p>
         <p class="links-row"><a data-ig target="_blank" rel="noopener">Instagram</a><a data-fb target="_blank" rel="noopener">Facebook</a></p>
         <p class="cater">Catering of een privéfeest? Rumi maakt een formule op maat. <a data-cater>Mail je idee</a></p>
       </div>
@@ -194,6 +204,7 @@
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
 <script src="js/kaart.js"></script>
+<script src="js/gerechten.js"></script>
 <script src="js/tafelbeeld.js"></script>
 <script src="js/tafel.js"></script>
 </body>
