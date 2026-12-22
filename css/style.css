@@ -297,11 +297,13 @@ label small{font-weight:400;color:var(--muted)}
   .nav-tel{font-size:13px}
   .nav-btn{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border-radius:3px;background:var(--char);color:var(--paper);font:700 13px/1 var(--sans);text-decoration:none}
   .demo-bar{left:8px;right:8px;bottom:8px;max-width:none;justify-content:space-between;font-size:11.5px;padding:7px 6px 7px 12px}
-  .hero-card{padding:104px 28px 60px;align-items:center;text-align:center}
-  .hero-logo{width:228px;margin-bottom:40px}
-  .hero-info p{font-size:14.5px;line-height:1.6;max-width:32ch;margin:0 auto 14px;text-wrap:balance}
-  .hero-info .today{font-size:13.5px;margin-bottom:28px}
-  .hero-cta{gap:22px;justify-content:center}
+  /* logo groot en links, tekst eronder en rechts */
+  .hero-card{padding:108px 24px 64px}
+  .hero-logo{width:min(82vw,350px);margin:0 0 46px -6px}
+  .hero-info{width:min(62vw,250px);margin-left:auto}
+  .hero-info p{font-size:14.5px;line-height:1.6;margin:0 0 14px}
+  .hero-info .today{font-size:13.5px;margin-bottom:24px}
+  .hero-cta{display:grid;justify-items:start;gap:14px}
   .hero-photo{height:200px;min-height:0}
   .intro{padding-top:64px}
   .intro .wrap{padding:0 28px}

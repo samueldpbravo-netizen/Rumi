@@ -4,6 +4,7 @@ Demo door Samuel. Staat op `noindex` en toont een demobalk tot Rumi akkoord geef
 
 ## Wat de site doet
 
+- **Laadscherm** (`js/laad.js`, `css/laad.css`): de gouden handtekening wordt geschreven en glijdt naar haar plaats in de hero. Duurt minstens anderhalve seconde en hoogstens 6,5 seconden. Niet bij "minder beweging", bij een link met # of als je van een andere pagina van deze site komt.
 - **Hero**: gebouwd op het eigen naamkaartje van Rumi. Groen papier, de grote "Rumi" in een klassieke schreefletter, het gouden handschrift dat zichzelf schrijft en daaronder "Afghan Soulfood". Rechts de zaal met de lampen. Geen effecten die niets met Rumi te maken hebben.
 - **Logo opnieuw opgebouwd in vector**: het kaartje bestond enkel als foto. Nu scherp op elk scherm en drukklaar:
   - `img/logo-volledig.svg` (donker op licht), `img/logo-volledig-licht.svg` (licht op donker), `img/logo-kaart.svg` (het hele kaartje op groen);

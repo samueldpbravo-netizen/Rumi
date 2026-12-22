@@ -1,0 +1,23 @@
+/* Laadscherm: de gouden handtekening, zie js/laad.js */
+.laad{display:none}
+.laadt .laad,.opent .laad{position:fixed;inset:0;z-index:300;display:grid;place-items:center;pointer-events:none}
+.laadt .laad{pointer-events:auto;touch-action:none}
+.laad::before{content:"";position:absolute;inset:0;background:var(--sage)}
+.laad::after{content:"";position:absolute;inset:0;background:var(--grain);mix-blend-mode:multiply;opacity:.6}
+.laad svg{position:relative;z-index:1;width:min(58vw,430px);height:auto;overflow:visible;will-change:transform}
+.laad [data-pen]{stroke-dasharray:1 1.2;stroke-dashoffset:1}
+.opent .laad::before,.opent .laad::after{opacity:0;transition:opacity .6s ease}
+.opent .laad svg{transition:transform .95s cubic-bezier(.6,.02,.16,1)}
+/* de hero wacht tot het laadscherm opengaat */
+.laadt .hero,.laadt .hero *,.laadt .hero *::before,.laadt .hero *::after{animation-play-state:paused!important}
+.metlaad .nav{transition:background .3s,padding .3s,box-shadow .3s,opacity .7s .35s ease}
+.metlaad .demo-bar{transition:opacity .7s .35s ease}
+.laadt .nav,.laadt .demo-bar{opacity:0}
+/* de handtekening staat er al, dus de rest volgt sneller */
+.metlaad .wipe-gold{animation:none;transform:none}
+.metlaad.opent:not(.goud) .lk-goud{visibility:hidden}
+.metlaad .lk-serif{animation-delay:.35s}
+.metlaad .wipe-afg{animation-delay:1s}
+.metlaad .hero-info{animation-delay:1.15s}
+.metlaad .hero-photo{animation-delay:.1s}
+.metlaad .hero-photo img{animation-delay:.1s}
