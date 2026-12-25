@@ -394,3 +394,6 @@ label small{font-weight:400;color:var(--muted)}
   *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* geen los woord op de laatste regel */
+p, li, dd, figcaption { text-wrap: pretty; }
